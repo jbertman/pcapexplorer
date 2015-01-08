@@ -13,11 +13,14 @@ from collections import defaultdict
 import subprocess,sys
 
 def recurse(d):
-  if type(d)==type({}):
-    for k in d:
-      recurse(d[k])
-  else:
-    print d
+    if isinstance(d, dict):
+        for k in d:
+            print k # k -> d[k]
+            recurse(d[k])
+            print 'I AM HERE'
+            
+    else:
+        print d
 
 data = {}
 #data = defaultdict(list)
@@ -31,17 +34,17 @@ for p in packets:
 for p in packets:
     if p.haslayer(IP) and p.haslayer('HTTPRequest'):
         if p['HTTP'].Host not in data[p[IP].src]:
-            data[p[IP].src][p['HTTP'].Host] = list()
-            data[p[IP].src][p['HTTP'].Host].append(p['HTTP'].Path[:20])
+            data[p[IP].src][p['HTTP'].Host] = {}
+            data[p[IP].src][p['HTTP'].Host][p['HTTP'].Path[:20]] = {}
             #hosts[p['HTTP'].Host].append(p['HTTP'].Path[:20])
         else:
             #if p['HTTP'].Path[:20] not in hosts[p['HTTP'].Host]:
             if p['HTTP'].Path[:20] not in data[p[IP].src][p['HTTP'].Host]:
-                data[p[IP].src][p['HTTP'].Host].append(p['HTTP'].Path[:20])
+                data[p[IP].src][p['HTTP'].Host][p['HTTP'].Path[:20]] = {}
                 
         """if p.haslayer('HTTPRequest') and 'ookla' in p['HTTP'].Host:
             print p.show()"""
-
+    
 recurse(data)
 #print hosts
 print '%s source addresse(s) with %s contacted host(s)' % (len(data),len(hosts))
