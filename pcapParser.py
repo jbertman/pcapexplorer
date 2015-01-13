@@ -20,8 +20,9 @@ for p in packets:
     if p.haslayer(IP) and p.haslayer('HTTPRequest'):
         if p['HTTP'].Host not in hosts[p[IP].src]:
             hosts[p[IP].src].append(p['HTTP'].Host)
-            if p['HTTP'].Path[:20] not in paths[p['HTTP'].Host]:
-                paths[p['HTTP'].Host].append(p['HTTP'].Path[:20])
+            
+        if p['HTTP'].Path[:20] not in paths[p['HTTP'].Host]:
+            paths[p['HTTP'].Host].append(p['HTTP'].Path[:20])
                 
         """if p.haslayer('HTTPRequest') and 'ookla' in p['HTTP'].Host:
             print p.show()"""
@@ -34,7 +35,7 @@ with open('test.dot','w') as f:
             for path in paths[dst]:
                 f.write('"%s" -> "%s"\n' % (dst,path))
     f.write('}')
-
+print paths
 #print '%s source addresse(s) with %s contacted host(s)' % (len(data),len(hosts))
 print 'DOT file created successfully. Running GraphViz.'
 try:
