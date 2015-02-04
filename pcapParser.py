@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/python
 try:
     from scapy.all import *
 except Exception,e:
